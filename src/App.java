@@ -1,13 +1,7 @@
 public class App {
     public static void main(String[] args) throws Exception {
         // Dias de la semana para poder comparar
-        String lunes = "lunes";
-        String martes = "martes";
-        String miercoles = "miércoles";
-        String jueves = "jueves";
-        String viernes = "viernes";
-        String sabado = "sábado";
-        String domingo = "domingo";
+        String diasDeLaSemana = "lunes, martes, miércoles, jueves, viernes, sábado y domingo";
         // Primer dia y hora introducido por el usuario
         String dia1 = "";
         int hora1 = 0;
@@ -26,31 +20,26 @@ public class App {
             try {
                 System.out.println("Por favor, introduzca la primera hora.");
                 dia1 = System.console().readLine("Día: ");
-                if (dia1.equals(lunes) || dia1.equals(martes) || dia1.equals(miercoles) || dia1.equals(jueves)
-                        || dia1.equals(viernes)
-                        || dia1.equals(sabado)
-                        || dia1.equals(domingo)) {
-
-                    correcto = true;
-
-                } else {
-                    System.out.printf("No se ha introducido correctamente el día de la semana.\n" +
-                            "Los días válidos son: " + "%s, " + "%s, " + "%s, " + "%s, " + "%s, " + "%s " + "y "
-                            + "%s.\n",
-                            lunes, martes, miercoles, jueves, viernes, sabado, domingo);
-                }
+                correcto = true;
                 // Switch para asignar posicion a dia 1
-                switch (dia1) {
-                    case "lunes" -> posicionD1 = 1;
-                    case "martes" -> posicionD1 = 2;
-                    case "miércoles" -> posicionD1 = 3;
-                    case "jueves" -> posicionD1 = 4;
-                    case "viernes" -> posicionD1 = 5;
-                    case "sábado" -> posicionD1 = 6;
-                    case "domingo" -> posicionD1 = 7;
-                    default -> posicionD1 = 1;
-                }
+                switch (dia1.toLowerCase()) {
+                    case "lunes", "1" -> posicionD1 = 1;
+                    case "martes", "2" -> posicionD1 = 2;
+                    case "miércoles", "miercoles", "3" -> posicionD1 = 3;
+                    case "jueves", "4" -> posicionD1 = 4;
+                    case "viernes", "5" -> posicionD1 = 5;
+                    case "sábado", "sabado", "6" -> posicionD1 = 6;
+                    case "domingo", "7" -> posicionD1 = 7;
+                    default -> {
+                        posicionD1 = 1;
+                        correcto = false;
+                        System.out.printf("""
+                                          No se ha introducido correctamente el día de la semana.
+                                          Los días válidos son: %s.
+                                          """, diasDeLaSemana);
+                        }
                 // Fin del switch
+                }
             } catch (NumberFormatException ex) {
                 System.out.println("Introduzca una hora valida.");
             } catch (Exception e) {
@@ -78,21 +67,9 @@ public class App {
             try {
                 System.out.println("Por favor, introduzca la segunda hora.");
                 dia2 = System.console().readLine("Día: ");
-                if (dia2.equals(lunes) || dia2.equals(martes) || dia2.equals(miercoles) || dia2.equals(jueves)
-                        || dia2.equals(viernes)
-                        || dia2.equals(sabado)
-                        || dia2.equals(domingo)) {
-
-                    correcto = true;
-
-                } else {
-                    System.out.printf("No se ha introducido correctamente el día de la semana.\n" +
-                            "Los días válidos son: " + "%s, " + "%s, " + "%s, " + "%s, " + "%s, " + "%s " + "y "
-                            + "%s.\n",
-                            lunes, martes, miercoles, jueves, viernes, sabado, domingo);
-                }
+                correcto = true;
                 // Switch para asignar posicion a dia 2
-                switch (dia2) {
+                switch (dia2.toLowerCase()) {
                     case "lunes" -> posicionD2 = 1;
                     case "martes" -> posicionD2 = 2;
                     case "miércoles" -> posicionD2 = 3;
@@ -100,7 +77,12 @@ public class App {
                     case "viernes" -> posicionD2 = 5;
                     case "sábado" -> posicionD2 = 6;
                     case "domingo" -> posicionD2 = 7;
-                    default -> posicionD2 = 1;
+                    default -> {posicionD2 = 1;
+                    correcto = false;
+                    System.out.printf("""
+                        No se ha introducido correctamente el día de la semana.
+                        Los días válidos son: %s.
+                        """, diasDeLaSemana);}
                 }
                 // Fin del switch
                 if (posicionD1 > posicionD2) {
